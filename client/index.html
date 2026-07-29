@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Hitung Kendaraan</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hitung Kendaraan Berdasarkan File</h1>
+            <p class="subtitle">Video Counting System</p>
+        </header>
+
+        <!-- Form Upload & Konfigurasi -->
+        <section class="card">
+            <h2>Upload & Konfigurasi</h2>
+            
+            <!-- API Configuration -->
+            <div class="config-bar">
+                <div class="field-inline">
+                    <label for="apiUrl">API URL:</label>
+                    <input type="text" id="apiUrl" placeholder="http://localhost:5093" value="http://localhost:5093">
+                    <button id="saveConfigBtn" class="btn-small">Simpan</button>
+                    <small id="configStatus"></small>
+                </div>
+            </div>
+            
+            <div class="grid-form">
+                <div class="field">
+                    <label for="location">Lokasi Monitoring</label>
+                    <select id="location" required disabled>
+                        <option value="">-- Loading lokasi... --</option>
+                    </select>
+                    <small>Pilih lokasi yang sudah dikonfigurasi</small>
+                </div>
+
+                <div class="field">
+                    <label for="videoFile">Upload Video</label>
+                    <input type="file" id="videoFile" accept=".mp4,.avi,.mov,.mkv" required>
+                    <small>Format: MP4, AVI, MOV, MKV</small>
+                </div>
+
+                <div class="field">
+                    <label for="startTime">Waktu Mulai Rekaman</label>
+                    <input type="datetime-local" id="startTime" required>
+                    <small>Jam rekaman dimulai (contoh: 2026-04-26 08:00)</small>
+                </div>
+
+                <div class="field">
+                    <label for="countStart">Hitung Mulai</label>
+                    <input type="datetime-local" id="countStart" required>
+                    <small>Mulai menghitung kendaraan</small>
+                </div>
+
+                <div class="field">
+                    <label for="countEnd">Hitung Sampai</label>
+                    <input type="datetime-local" id="countEnd" required>
+                    <small>Selesai menghitung kendaraan</small>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="submitBtn" class="btn-primary" disabled>
+                    Submit & Proses Video
+                </button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+            </div>
+        </section>
+
+        <!-- Status Proses -->
+        <section class="card" id="statusCard" style="display:none;">
+            <h2>Status Proses</h2>
+            
+            <div class="status-info">
+                <div class="status-item">
+                    <span class="label">Job ID:</span>
+                    <span id="jobId" class="value">-</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Status:</span>
+                    <span id="statusText" class="value status-badge">Processing</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <span id="progressText">0%</span>
+            </div>
+
+            <div class="actions">
+                <button id="refreshBtn" class="btn-secondary">Refresh Status</button>
+                <button id="stopBtn" class="btn-danger">Stop Monitoring</button>
+            </div>
+        </section>
+
+        <!-- Hasil Penghitungan -->
+        <section class="card" id="resultCard" style="display:none;">
+            <h2>Hasil Penghitungan</h2>
+            <div id="resultContent"></div>
+            <div class="actions">
+                <button id="downloadCsvBtn" class="btn-secondary">Download CSV</button>
+            </div>
+        </section>
+
+        <!-- Log Activity -->
+        <section class="card">
+            <h2>Log Activity</h2>
+            <div id="logBox" class="log-box">
+                <p class="log-entry">Sistem siap...</p>
+            </div>
+            <button id="clearLogBtn" class="btn-secondary">Clear Log</button>
+        </section>
+
+        <footer>
+            <p>Video Counting System &copy; 2026 | Port API: 5093 | Port Client: 5094</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

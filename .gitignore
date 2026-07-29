@@ -1,0 +1,66 @@
+# OxCode memory
+.oxcode-memory
+
+# VS Code settings (contains SFTP credentials)
+.vscode/sftp.json
+
+# Runtime job status
+job_status.json
+job_status.json.save
+
+# Logs
+logs/
+*.log
+
+# Uploads (video files, form data)
+uploads/
+form_data.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE / editor
+.idea/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# OS files
+.DS_Store
+Thumbs.db
+*.bak
+
+# YOLO models (large binary files)
+models/*.pt
+models/*.engine
+models/*.onnx
+
+# HLS segments
+Events/
+segment_hls_*.ts
+*.m3u8
+
+# SSL certificates
+*.pem
+*.key
+*.crt
